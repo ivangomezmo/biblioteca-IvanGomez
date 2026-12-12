@@ -18,7 +18,8 @@ public class Main {
                 case "1":
                     String isbn = pedir(sc, "ISBN");
                     String titulo = pedir(sc, "Título");
-                    biblioteca.agregarLibro(isbn, titulo);
+                    String autor = pedir(sc, "Autor");
+                    biblioteca.agregarLibro(isbn, titulo, autor);
                     break;
                 case "2":
                     String nombre = pedir(sc, "Usuario");
