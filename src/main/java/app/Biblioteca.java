@@ -18,7 +18,11 @@ public class Biblioteca {
     private int siguienteId = 1;
 
     public void agregarLibro(String isbn, String titulo) {
-        libros.put(isbn, new Libro(isbn, titulo));
+        agregarLibro(isbn, titulo, 0);
+    }
+
+    public void agregarLibro(String isbn, String titulo, int anio) {
+        libros.put(isbn, new Libro(isbn, titulo, anio));
     }
 
     public boolean reservar(String nombreUsuario, String isbn) {
