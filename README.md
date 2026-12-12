@@ -15,7 +15,7 @@ Cada persona trabaja en un **repositorio privado propio**. No hagas fork.
 **2. Copia en él todas las ramas** (cambia las dos direcciones):
 
 ```
-git clone --bare URL-DEL-REPOSITORIO-DEL-PROFESOR copia.git
+git clone --bare https://github.com/josefmd-desarrollo/biblioteca-git-lab.git copia.git
 cd copia.git
 git push https://github.com/TU-USUARIO/biblioteca-tunombre.git main
 git push --all https://github.com/TU-USUARIO/biblioteca-tunombre.git
