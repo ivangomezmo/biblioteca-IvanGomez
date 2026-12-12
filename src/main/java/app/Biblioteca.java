@@ -43,4 +43,10 @@ public class Biblioteca {
     public int numeroReservas() {
         return servicio.getReservas().size();
     }
+
+    public long contarDisponibles() {
+        return libros.values().stream()
+                .filter(Libro::isDisponible)
+                .count();
+    }
 }
