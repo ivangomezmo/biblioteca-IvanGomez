@@ -12,6 +12,7 @@ public class Main {
             System.out.println("\n1) Añadir libro");
             System.out.println("2) Reservar libro");
             System.out.println("3) Devolver libro");
+            System.out.println("4) Buscar por título");
             System.out.println("0) Salir");
 
             switch (sc.nextLine().trim()) {
@@ -28,6 +29,9 @@ public class Main {
                 case "3":
                     System.out.println(biblioteca.devolver(pedir(sc, "ISBN"))
                             ? "Libro devuelto" : "Ese libro no estaba reservado");
+                    break;
+                case "4":
+                    biblioteca.buscarPorTitulo(pedir(sc, "Texto")).forEach(System.out::println);
                     break;
                 case "0":
                     return;
