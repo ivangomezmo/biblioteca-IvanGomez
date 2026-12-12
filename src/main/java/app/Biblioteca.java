@@ -21,6 +21,10 @@ public class Biblioteca {
         libros.put(isbn, new Libro(isbn, titulo));
     }
 
+    public void agregarEjemplar(String isbn) {
+        libros.get(isbn).anadirEjemplar();
+    }
+
     public boolean reservar(String nombreUsuario, String isbn) {
         Usuario usuario = new Usuario(siguienteId++, nombreUsuario);
         return servicio.reservarLibro(usuario, libros.get(isbn));
