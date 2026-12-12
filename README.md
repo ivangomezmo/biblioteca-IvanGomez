@@ -8,9 +8,35 @@ JDK 17 o superior, Maven, git y tu IDE.
 
 ## Preparación
 
-1. Haz un fork de este repositorio. **Desmarca "Copy the main branch only"**.
-2. Clona tu fork y entra en la carpeta.
-3. Ejecuta las pruebas. Deben salir todas en verde:
+Cada persona trabaja en un **repositorio privado propio**. No hagas fork.
+
+**1. Crea el repositorio.** En GitHub, pulsa *New repository*, llámalo `biblioteca-tunombre`, elige **Private** y no marques README, `.gitignore` ni licencia.
+
+**2. Copia en él todas las ramas** (cambia las dos direcciones):
+
+```
+git clone --bare URL-DEL-REPOSITORIO-DEL-PROFESOR copia.git
+cd copia.git
+git push https://github.com/TU-USUARIO/biblioteca-tunombre.git main
+git push --all https://github.com/TU-USUARIO/biblioteca-tunombre.git
+cd ..
+```
+
+Borra la carpeta `copia.git`; ya no la necesitas.
+
+**3. Clona tu repositorio privado** y entra en él:
+
+```
+git clone https://github.com/TU-USUARIO/biblioteca-tunombre.git
+cd biblioteca-tunombre
+git branch -r
+```
+
+Deben aparecer `origin/main` y las seis ramas `origin/sprint1/...`.
+
+**4. Añade al profesor como colaborador:** en tu repositorio, *Settings > Collaborators > Add people*, y busca `josefmd-desarrollo`.
+
+**5. Ejecuta las pruebas.** Deben salir todas en verde:
 
 ```
 mvn test
