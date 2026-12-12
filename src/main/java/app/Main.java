@@ -1,0 +1,44 @@
+package app;
+
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+        Biblioteca biblioteca = new Biblioteca();
+        Scanner sc = new Scanner(System.in);
+
+        while (true) {
+            System.out.println("\n1) Añadir libro");
+            System.out.println("2) Reservar libro");
+            System.out.println("3) Devolver libro");
+            System.out.println("0) Salir");
+
+            switch (sc.nextLine().trim()) {
+                case "1":
+                    String isbn = pedir(sc, "ISBN");
+                    String titulo = pedir(sc, "Título");
+                    biblioteca.agregarLibro(isbn, titulo);
+                    break;
+                case "2":
+                    String nombre = pedir(sc, "Usuario");
+                    System.out.println(biblioteca.reservar(nombre, pedir(sc, "ISBN"))
+                            ? "Reserva realizada" : "No se ha podido reservar");
+                    break;
+                case "3":
+                    System.out.println(biblioteca.devolver(pedir(sc, "ISBN"))
+                            ? "Libro devuelto" : "Ese libro no estaba reservado");
+                    break;
+                case "0":
+                    return;
+                default:
+                    System.out.println("Opción no válida");
+            }
+        }
+    }
+
+    private static String pedir(Scanner sc, String campo) {
+        System.out.print(campo + ": ");
+        return sc.nextLine().trim();
+    }
+}
