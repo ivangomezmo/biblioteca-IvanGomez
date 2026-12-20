@@ -12,13 +12,17 @@ public class Main {
             System.out.println("\n1) Añadir libro");
             System.out.println("2) Reservar libro");
             System.out.println("3) Devolver libro");
+            System.out.println("4) Buscar por título");
+            System.out.println("5) Ver cuántos libros hay disponibles");
             System.out.println("0) Salir");
 
             switch (sc.nextLine().trim()) {
                 case "1":
                     String isbn = pedir(sc, "ISBN");
                     String titulo = pedir(sc, "Título");
-                    biblioteca.agregarLibro(isbn, titulo);
+                    String autor = pedir(sc, "Autor");
+                    int anio = Integer.parseInt(pedir(sc, "Año de publicación"));
+                    biblioteca.agregarLibro(isbn, titulo, autor, anio);
                     break;
                 case "2":
                     String nombre = pedir(sc, "Usuario");
@@ -28,6 +32,12 @@ public class Main {
                 case "3":
                     System.out.println(biblioteca.devolver(pedir(sc, "ISBN"))
                             ? "Libro devuelto" : "Ese libro no estaba reservado");
+                    break;
+                case "4":
+                    biblioteca.buscarPorTitulo(pedir(sc, "Texto")).forEach(System.out::println);
+                    break;
+                case "5":
+                    System.out.println("Disponibles: " + biblioteca.contarDisponibles());
                     break;
                 case "0":
                     return;

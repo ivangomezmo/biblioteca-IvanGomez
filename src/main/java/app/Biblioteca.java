@@ -5,6 +5,7 @@ import model.Usuario;
 import service.BibliotecaService;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -18,7 +19,23 @@ public class Biblioteca {
     private int siguienteId = 1;
 
     public void agregarLibro(String isbn, String titulo) {
-        libros.put(isbn, new Libro(isbn, titulo));
+        agregarLibro(isbn, titulo, "Anónimo", 0);
+    }
+
+    public void agregarLibro(String isbn, String titulo, String autor) {
+        agregarLibro(isbn, titulo, autor, 0);
+    }
+
+    public void agregarLibro(String isbn, String titulo, int anio) {
+        agregarLibro(isbn, titulo, "Anónimo", anio);
+    }
+
+    public void agregarLibro(String isbn, String titulo, String autor, int anio) {
+        libros.put(isbn, new Libro(isbn, titulo, autor, anio));
+    }
+
+    public void agregarEjemplar(String isbn) {
+        libros.get(isbn).anadirEjemplar();
     }
 
     public boolean reservar(String nombreUsuario, String isbn) {
@@ -42,5 +59,18 @@ public class Biblioteca {
 
     public int numeroReservas() {
         return servicio.getReservas().size();
+    }
+
+    public List<String> buscarPorTitulo(String texto) {
+        return libros.values().stream()
+                .filter(l -> l.getTitulo().toLowerCase().contains(texto.toLowerCase()))
+                .map(Libro::toString)
+                .toList();
+    }
+
+    public long contarDisponibles() {
+        return libros.values().stream()
+                .filter(Libro::isDisponible)
+                .count();
     }
 }
