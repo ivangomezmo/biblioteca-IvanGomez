@@ -5,6 +5,7 @@ import model.Usuario;
 import service.BibliotecaService;
 
 import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Map;
 
 public class Biblioteca {
@@ -50,5 +51,12 @@ public class Biblioteca {
 
     public int numeroReservas() {
         return servicio.getReservas().size();
+    }
+
+    public List<String> buscarPorTitulo(String texto) {
+        return libros.values().stream()
+                .filter(l -> l.getTitulo().toLowerCase().contains(texto.toLowerCase()))
+                .map(Libro::toString)
+                .toList();
     }
 }
