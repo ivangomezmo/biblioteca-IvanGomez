@@ -1,3 +1,4 @@
+
 package app;
 
 import java.util.Scanner;
@@ -13,6 +14,7 @@ public class Main {
             System.out.println("2) Reservar libro");
             System.out.println("3) Devolver libro");
             System.out.println("4) Buscar por título");
+            System.out.println("5) Ver cuántos libros hay disponibles");
             System.out.println("0) Salir");
 
             switch (sc.nextLine().trim()) {
@@ -34,6 +36,9 @@ public class Main {
                     break;
                 case "4":
                     biblioteca.buscarPorTitulo(pedir(sc, "Texto")).forEach(System.out::println);
+                    break;
+                case "5":
+                    System.out.println("Disponibles: " + biblioteca.contarDisponibles());
                     break;
                 case "0":
                     return;

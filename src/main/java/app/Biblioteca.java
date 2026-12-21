@@ -59,4 +59,10 @@ public class Biblioteca {
                 .map(Libro::toString)
                 .toList();
     }
+
+    public long contarDisponibles() {
+        return libros.values().stream()
+                .filter(Libro::isDisponible)
+                .count();
+    }
 }
