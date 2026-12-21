@@ -5,6 +5,7 @@ import model.Reserva;
 import model.Usuario;
 import util.Validador;
 
+import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -13,6 +14,10 @@ public class BibliotecaService {
     private List<Reserva> reservas = new ArrayList<>();
 
     public boolean reservarLibro(Usuario usuario, Libro libro) {
+        return reservarLibro(usuario, libro, LocalDate.now());
+    }
+
+    public boolean reservarLibro(Usuario usuario, Libro libro, LocalDate hoy) {
         if (!Validador.validarUsuario(usuario)) {
             return false;
         }
@@ -22,7 +27,7 @@ public class BibliotecaService {
         }
 
         libro.ocupar();
-        reservas.add(new Reserva(usuario, libro));
+        reservas.add(new Reserva(usuario, libro, hoy));
         return true;
     }
 

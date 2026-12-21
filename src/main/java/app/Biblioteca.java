@@ -1,9 +1,11 @@
 package app;
 
 import model.Libro;
+import model.Reserva;
 import model.Usuario;
 import service.BibliotecaService;
 
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,8 +41,21 @@ public class Biblioteca {
     }
 
     public boolean reservar(String nombreUsuario, String isbn) {
+        return reservar(nombreUsuario, isbn, LocalDate.now());
+    }
+
+    public boolean reservar(String nombreUsuario, String isbn, LocalDate hoy) {
         Usuario usuario = new Usuario(siguienteId++, nombreUsuario);
-        return servicio.reservarLibro(usuario, libros.get(isbn));
+        return servicio.reservarLibro(usuario, libros.get(isbn), hoy);
+    }
+
+    public LocalDate fechaVencimiento(String isbn) {
+        Libro libro = libros.get(isbn);
+        return servicio.getReservas().stream()
+                .filter(r -> r.getLibro() == libro)
+                .map(Reserva::getFechaVencimiento)
+                .findFirst()
+                .orElse(null);
     }
 
     public boolean devolver(String isbn) {
