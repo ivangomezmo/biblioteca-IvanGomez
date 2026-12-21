@@ -40,7 +40,7 @@ public class Biblioteca {
 
     public boolean reservar(String nombreUsuario, String isbn) {
         Usuario usuario = new Usuario(siguienteId++, nombreUsuario);
-        return servicio.reservarLibro(usuario, libros.get(isbn));
+        return servicio.prestarLibro(usuario, libros.get(isbn));
     }
 
     public boolean devolver(String isbn) {
@@ -58,7 +58,7 @@ public class Biblioteca {
     }
 
     public int numeroReservas() {
-        return servicio.getReservas().size();
+        return servicio.getPrestamos().size();
     }
 
     public List<String> buscarPorTitulo(String texto) {
