@@ -14,6 +14,7 @@ public class Main {
             System.out.println("3) Devolver libro");
             System.out.println("4) Buscar por título");
             System.out.println("5) Ver cuántos libros hay disponibles");
+            System.out.println("6) Ver los préstamos de un usuario");
             System.out.println("0) Salir");
 
             switch (sc.nextLine().trim()) {
@@ -38,6 +39,9 @@ public class Main {
                     break;
                 case "5":
                     System.out.println("Disponibles: " + biblioteca.contarDisponibles());
+                    break;
+                case "6":
+                    biblioteca.prestamosDe(pedir(sc, "Usuario")).forEach(System.out::println);
                     break;
                 case "0":
                     return;

@@ -68,6 +68,13 @@ public class Biblioteca {
                 .toList();
     }
 
+    public List<String> prestamosDe(String nombreUsuario) {
+        return servicio.getReservas().stream()
+                .filter(r -> r.getUsuario().getNombre().equals(nombreUsuario))
+                .map(r -> r.getLibro().getTitulo())
+                .toList();
+    }
+
     public long contarDisponibles() {
         return libros.values().stream()
                 .filter(Libro::isDisponible)
