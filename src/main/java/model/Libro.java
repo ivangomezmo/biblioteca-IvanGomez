@@ -1,3 +1,4 @@
+
 package model;
 
 public class Libro {
@@ -5,7 +6,7 @@ public class Libro {
     private String titulo;
     private String autor;
     private int anio;
-    private boolean disponible;
+    private int ejemplaresLibres;
 
     public Libro(String isbn, String titulo) {
         this(isbn, titulo, "Anónimo", 0);
@@ -24,7 +25,7 @@ public class Libro {
         this.titulo = titulo;
         this.autor = autor;
         this.anio = anio;
-        this.disponible = true;
+        this.ejemplaresLibres = 1;
     }
 
     public String getIsbn() {
@@ -44,16 +45,24 @@ public class Libro {
     }
 
     public boolean isDisponible() {
-        return disponible;
+        return ejemplaresLibres > 0;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void anadirEjemplar() {
+        ejemplaresLibres++;
+    }
+
+    public void ocupar() {
+        ejemplaresLibres--;
+    }
+
+    public void liberar() {
+        ejemplaresLibres++;
     }
 
     @Override
     public String toString() {
-        return titulo + ", de " + autor + " (" + anio + ", " + isbn + ") - " +
-               (disponible ? "Disponible" : "No disponible");
+        return titulo + ", de " + autor + " (" + anio + ", " + isbn + ") - "
+                + ejemplaresLibres + " ejemplares libres";
     }
 }

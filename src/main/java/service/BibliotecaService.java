@@ -21,7 +21,7 @@ public class BibliotecaService {
             return false;
         }
 
-        libro.setDisponible(false);
+        libro.ocupar();
         reservas.add(new Reserva(usuario, libro));
         return true;
     }
@@ -30,7 +30,7 @@ public class BibliotecaService {
         for (Reserva r : reservas) {
             if (r.getLibro() == libro) {
                 reservas.remove(r);
-                libro.setDisponible(true);
+                libro.liberar();
                 return true;
             }
         }
