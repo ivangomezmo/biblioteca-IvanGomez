@@ -68,6 +68,17 @@ public class Biblioteca {
                 .toList();
     }
 
+    public int numeroDevoluciones() {
+        return servicio.getHistorial().size();
+    }
+
+    public List<String> historialDe(String nombreUsuario) {
+        return servicio.getHistorial().stream()
+                .filter(r -> r.getUsuario().getNombre().equals(nombreUsuario))
+                .map(r -> r.getLibro().getTitulo())
+                .toList();
+    }
+
     public long contarDisponibles() {
         return libros.values().stream()
                 .filter(Libro::isDisponible)

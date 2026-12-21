@@ -11,6 +11,7 @@ import java.util.List;
 public class BibliotecaService {
 
     private List<Reserva> reservas = new ArrayList<>();
+    private List<Reserva> historial = new ArrayList<>();
 
     public boolean reservarLibro(Usuario usuario, Libro libro) {
         if (!Validador.validarUsuario(usuario)) {
@@ -30,6 +31,7 @@ public class BibliotecaService {
         for (Reserva r : reservas) {
             if (r.getLibro() == libro) {
                 reservas.remove(r);
+                historial.add(r);
                 libro.liberar();
                 return true;
             }
@@ -39,5 +41,9 @@ public class BibliotecaService {
 
     public List<Reserva> getReservas() {
         return reservas;
+    }
+
+    public List<Reserva> getHistorial() {
+        return historial;
     }
 }
