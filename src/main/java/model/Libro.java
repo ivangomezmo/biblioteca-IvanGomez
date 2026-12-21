@@ -3,11 +3,13 @@ package model;
 public class Libro {
     private String isbn;
     private String titulo;
+    private String autor;
     private boolean disponible;
 
-    public Libro(String isbn, String titulo) {
+    public Libro(String isbn, String titulo, String autor) {
         this.isbn = isbn;
         this.titulo = titulo;
+        this.autor = autor;
         this.disponible = true;
     }
 
@@ -17,6 +19,10 @@ public class Libro {
 
     public String getTitulo() {
         return titulo;
+    }
+
+    public String getAutor() {
+        return autor;
     }
 
     public boolean isDisponible() {
@@ -29,7 +35,7 @@ public class Libro {
 
     @Override
     public String toString() {
-        return titulo + " (" + isbn + ") - " +
+        return titulo + ", de " + autor + " (" + isbn + ") - " +
                (disponible ? "Disponible" : "No disponible");
     }
 }
