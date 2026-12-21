@@ -21,6 +21,13 @@ public class BibliotecaService {
             return false;
         }
 
+        long activos = reservas.stream()
+                .filter(r -> r.getUsuario().getNombre().equals(usuario.getNombre()))
+                .count();
+        if (!Validador.puedePrestar((int) activos)) {
+            return false;
+        }
+
         libro.ocupar();
         reservas.add(new Reserva(usuario, libro));
         return true;
