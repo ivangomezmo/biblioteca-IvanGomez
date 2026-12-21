@@ -7,6 +7,10 @@ public class Libro {
     private int anio;
     private boolean disponible;
 
+    public Libro(String isbn, String titulo) {
+        this(isbn, titulo, "Anónimo", 0);
+    }
+
     public Libro(String isbn, String titulo, String autor) {
         this(isbn, titulo, autor, 0);
     }
