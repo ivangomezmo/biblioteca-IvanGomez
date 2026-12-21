@@ -1,9 +1,11 @@
 package app;
 
 import model.Libro;
+import model.Reserva;
 import model.Usuario;
 import service.BibliotecaService;
 
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -39,8 +41,26 @@ public class Biblioteca {
     }
 
     public boolean reservar(String nombreUsuario, String isbn) {
+        return reservar(nombreUsuario, isbn, LocalDate.now());
+    }
+
+    public boolean reservar(String nombreUsuario, String isbn, LocalDate fecha) {
         Usuario usuario = new Usuario(siguienteId++, nombreUsuario);
-        return servicio.reservarLibro(usuario, libros.get(isbn));
+        return servicio.reservarLibro(usuario, libros.get(isbn), fecha);
+    }
+
+    public LocalDate fechaLimite(String isbn) {
+        Libro libro = libros.get(isbn);
+        return servicio.getReservas().stream()
+                .filter(r -> r.getLibro() == libro)
+                .map(Reserva::getFechaLimite)
+                .findFirst()
+                .orElse(null);
+    }
+
+    /** Devuelve el libro y la multa que corresponde (0 si llega a tiempo, -1 si no estaba reservado). */
+    public double devolverConMulta(String isbn, LocalDate hoy) {
+        return servicio.devolverLibro(libros.get(isbn), hoy);
     }
 
     public boolean devolver(String isbn) {
