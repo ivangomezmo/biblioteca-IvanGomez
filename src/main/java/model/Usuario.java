@@ -16,4 +16,8 @@ public class Usuario {
     public String getNombre() {
         return nombre;
     }
+
+    public boolean esValido() {
+        return nombre != null && !nombre.isBlank();
+    }
 }
