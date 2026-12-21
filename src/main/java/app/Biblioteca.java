@@ -4,6 +4,7 @@ import model.Libro;
 import model.Usuario;
 import service.BibliotecaService;
 
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -16,6 +17,7 @@ public class Biblioteca {
 
     private final BibliotecaService servicio = new BibliotecaService();
     private final Map<String, Libro> libros = new LinkedHashMap<>();
+    private final Map<String, Usuario> usuarios = new HashMap<>();
     private int siguienteId = 1;
 
     public void agregarLibro(String isbn, String titulo) {
@@ -39,8 +41,27 @@ public class Biblioteca {
     }
 
     public boolean reservar(String nombreUsuario, String isbn) {
-        Usuario usuario = new Usuario(siguienteId++, nombreUsuario);
+        Usuario usuario = obtenerUsuario(nombreUsuario);
+        if (usuario.isBloqueado()) {
+            return false;
+        }
         return servicio.reservarLibro(usuario, libros.get(isbn));
+    }
+
+    private Usuario obtenerUsuario(String nombre) {
+        return usuarios.computeIfAbsent(nombre, n -> new Usuario(siguienteId++, n));
+    }
+
+    public void registrarMulta(String nombreUsuario, double importe) {
+        obtenerUsuario(nombreUsuario).anadirMulta(importe);
+    }
+
+    public double multasPendientes(String nombreUsuario) {
+        return obtenerUsuario(nombreUsuario).getMultasPendientes();
+    }
+
+    public void pagarMultas(String nombreUsuario) {
+        obtenerUsuario(nombreUsuario).pagarMultas();
     }
 
     public boolean devolver(String isbn) {
