@@ -4,12 +4,22 @@ public class Libro {
     private String isbn;
     private String titulo;
     private String autor;
+    private int anio;
     private boolean disponible;
 
     public Libro(String isbn, String titulo, String autor) {
+        this(isbn, titulo, autor, 0);
+    }
+
+    public Libro(String isbn, String titulo, int anio) {
+        this(isbn, titulo, "Anónimo", anio);
+    }
+
+    public Libro(String isbn, String titulo, String autor, int anio) {
         this.isbn = isbn;
         this.titulo = titulo;
         this.autor = autor;
+        this.anio = anio;
         this.disponible = true;
     }
 
@@ -25,6 +35,10 @@ public class Libro {
         return autor;
     }
 
+    public int getAnio() {
+        return anio;
+    }
+
     public boolean isDisponible() {
         return disponible;
     }
@@ -35,7 +49,7 @@ public class Libro {
 
     @Override
     public String toString() {
-        return titulo + ", de " + autor + " (" + isbn + ") - " +
+        return titulo + ", de " + autor + " (" + anio + ", " + isbn + ") - " +
                (disponible ? "Disponible" : "No disponible");
     }
 }

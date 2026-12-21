@@ -7,10 +7,6 @@ import service.BibliotecaService;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-/**
- * Fachada de la aplicación. Las pruebas de contrato solo usan esta clase:
- * sus métodos pueden cambiar por dentro, pero no su nombre ni sus parámetros.
- */
 public class Biblioteca {
 
     private final BibliotecaService servicio = new BibliotecaService();
@@ -18,11 +14,19 @@ public class Biblioteca {
     private int siguienteId = 1;
 
     public void agregarLibro(String isbn, String titulo) {
-        agregarLibro(isbn, titulo, "Anónimo");
+        agregarLibro(isbn, titulo, "Anónimo", 0);
     }
 
     public void agregarLibro(String isbn, String titulo, String autor) {
-        libros.put(isbn, new Libro(isbn, titulo, autor));
+        agregarLibro(isbn, titulo, autor, 0);
+    }
+
+    public void agregarLibro(String isbn, String titulo, int anio) {
+        agregarLibro(isbn, titulo, "Anónimo", anio);
+    }
+
+    public void agregarLibro(String isbn, String titulo, String autor, int anio) {
+        libros.put(isbn, new Libro(isbn, titulo, autor, anio));
     }
 
     public boolean reservar(String nombreUsuario, String isbn) {

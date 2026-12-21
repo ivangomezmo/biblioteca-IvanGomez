@@ -19,7 +19,8 @@ public class Main {
                     String isbn = pedir(sc, "ISBN");
                     String titulo = pedir(sc, "Título");
                     String autor = pedir(sc, "Autor");
-                    biblioteca.agregarLibro(isbn, titulo, autor);
+                    int anio = Integer.parseInt(pedir(sc, "Año de publicación"));
+                    biblioteca.agregarLibro(isbn, titulo, autor, anio);
                     break;
                 case "2":
                     String nombre = pedir(sc, "Usuario");
